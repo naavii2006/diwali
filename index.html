@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिवाळीच्या हार्दिक शुभेच्छा | मयूरकडून</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Kolhapur:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind Kolhapur', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a0b00, #4a1f00, #7a3500);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            direction: ltr;
+        }
+
+        /* Background Elements */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 5s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffd93d, #ff6b6b, #ff8e8e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.6); }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #ffd93d;
+            font-weight: 300;
+        }
+
+        /* Message Section */
+        .message-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            width: 90%;
+            max-width: 800px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+        }
+
+        .message-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffd93d;
+        }
+
+        .message-content {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        .signature {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffd93d;
+            margin-top: 20px;
+        }
+
+        /* Diya Section */
+        .diya-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 40px 0;
+            width: 100%;
+        }
+
+        .diya {
+            width: 100px;
+            height: 120px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .diya:hover {
+            transform: translateY(-10px);
+        }
+
+        .diya-base {
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(45deg, #daa520, #b8860b);
+            border-radius: 50% 50% 40% 40%;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .diya-flame {
+            width: 30px;
+            height: 50px;
+            background: linear-gradient(to top, #ff4500, #ff8c00, #ffd700);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            box-shadow: 0 0 20px #ff8c00, 0 0 40px #ff4500;
+            z-index: 1;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scaleY(1); }
+            50% { transform: translateX(-50%) scaleY(1.1); }
+        }
+
+        .diya.lit .diya-flame {
+            opacity: 1;
+        }
+
+        /* Button */
+        .light-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            color: #fff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .light-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .light-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Fireworks */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: fireworkExplode 2s forwards;
+        }
+
+        @keyframes fireworkExplode {
+            0% {
+                transform: translate(var(--startX), var(--startY));
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--endX), var(--endY));
+                opacity: 0;
+            }
+        }
+
+        /* Rangoli */
+        .rangoli {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .rangoli-design {
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at center, transparent 30%, #ff6b6b 31%, #ff6b6b 33%, transparent 34%),
+                radial-gradient(circle at center, transparent 40%, #ffd93d 41%, #ffd93d 43%, transparent 44%),
+                radial-gradient(circle at center, transparent 50%, #6bcf7f 51%, #6bcf7f 53%, transparent 54%);
+            border-radius: 50%;
+            animation: rotate 20s infinite linear;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Traditional Elements */
+        .toran {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f);
+            z-index: 8;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .toran-item {
+            width: 40px;
+            height: 40px;
+            background: #ffd93d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7a3500;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            width: 100%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-text {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .music-control i {
+            font-size: 1.5rem;
+            color: #ffd93d;
+        }
+
+        /* Marathi Styling */
+        .marathi-text {
+            font-family: 'Hind Kolhapur', sans-serif;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .message-section {
+                padding: 30px 20px;
+                width: 95%;
+            }
+            
+            .diya-section {
+                gap: 20px;
+            }
+            
+            .diya {
+                width: 80px;
+                height: 100px;
+            }
+            
+            .rangoli {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .toran {
+                height: 60px;
+            }
+            
+            .toran-item {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .message-title {
+                font-size: 1.5rem;
+            }
+            
+            .message-content {
+                font-size: 1.1rem;
+            }
+            
+            .diya-section {
+                gap: 15px;
+            }
+            
+            .diya {
+                width: 70px;
+                height: 90px;
+            }
+            
+            .toran {
+                height: 50px;
+            }
+            
+            .toran-item {
+                width: 25px;
+                height: 25px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Traditional Toran
+    <div class="toran">
+        <div class="toran-item">शुभ</div>
+        <div class="toran-item">लाभ</div>
+        <div class="toran-item">दिवा</div>
+        <div class="toran-item">ळी</div>
+        <div class="toran-item">शुभ</div>
+        <div class="toran-item">लाभ</div>
+        <div class="toran-item">दिवा</div>
+        <div class="toran-item">ळी</div>
+    </div> -->
+
+    <!-- Background Elements -->
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    <div class="fireworks-container" id="fireworks"></div>
+    <div class="rangoli">
+        <div class="rangoli-design"></div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control" id="musicControl">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <header>
+            <h1 class="title marathi-text">✨ दिवाळीच्या हार्दिक शुभेच्छा! ✨</h1>
+            <p class="subtitle marathi-text">या दिवाळीत आपल्या आयुष्यात आनंद आणि समृद्धीचा प्रकाश पडो</p>
+        </header>
+
+        <section class="message-section">
+            <h2 class="message-title marathi-text">एक विशेष संदेश</h2>
+            <div class="message-content marathi-text">
+                <p>या प्रकाशाच्या सणाच्या निमित्ताने, मी तुम्हाला आणि तुमच्या कुटुंबियांना आनंद, प्रेम आणि हास्याने भरलेली दिवाळीच्या शुभेच्छा देतो.</p>
+                <p>दिवाळीचा दैवी प्रकाश तुमच्या आयुष्यात अमर्याद आनंद, यश आणि समृद्धी आणो. मैत्रीचे बंध घट्ट करूया आणि सर्वत्र सकारात्मकता पसरवूया.</p>
+                <p>तुम्हाला चमकदार दिवाळी आणि एक उत्तम वर्ष येऊ दे!</p>
+            </div>
+            <!-- <div class="signature marathi-text">प्रेमाने, मयूर 💛</div> -->
+        </section>
+
+        <div class="diya-section" id="diyaSection">
+            <!-- Diyas will be added dynamically -->
+        </div>
+
+        <button class="light-btn" id="lightBtn">
+            <i class="fas fa-fire"></i> <span class="marathi-text">दिवे लावा</span>
+        </button>
+
+        <footer>
+            <p class="footer-text marathi-text">दिवाळीचा प्रकाश तुम्हाला यश आणि आनंदाकडे नेऊन जाओ</p>
+        </footer>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="diwaliMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-happy-diwali-117.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Create stars in the background
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.width = `${Math.random() * 3}px`;
+                star.style.height = star.style.width;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.width = `${Math.random() * 5 + 2}px`;
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create diyas
+        function createDiyas() {
+            const diyaSection = document.getElementById('diyaSection');
+            const diyaCount = 7; // Number of diyas to create
+            
+            for (let i = 0; i < diyaCount; i++) {
+                const diya = document.createElement('div');
+                diya.classList.add('diya');
+                
+                const diyaBase = document.createElement('div');
+                diyaBase.classList.add('diya-base');
+                
+                const diyaFlame = document.createElement('div');
+                diyaFlame.classList.add('diya-flame');
+                
+                diya.appendChild(diyaFlame);
+                diya.appendChild(diyaBase);
+                diyaSection.appendChild(diya);
+            }
+        }
+
+        // Light up diyas with animation
+        function lightDiyas() {
+            const diyas = document.querySelectorAll('.diya');
+            const lightBtn = document.getElementById('lightBtn');
+            
+            // Disable button during animation
+            lightBtn.disabled = true;
+            lightBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> <span class="marathi-text">दिवे लावत आहे...</span>';
+            
+            // Light diyas one by one
+            diyas.forEach((diya, index) => {
+                setTimeout(() => {
+                    diya.classList.add('lit');
+                    
+                    // Create fireworks when each diya lights up
+                    createFireworks(5);
+                    
+                    // If this is the last diya, enable the button again
+                    if (index === diyas.length - 1) {
+                        setTimeout(() => {
+                            lightBtn.disabled = false;
+                            lightBtn.innerHTML = '<i class="fas fa-fire"></i> <span class="marathi-text">दिवे लावले!</span>';
+                        }, 1000);
+                    }
+                }, index * 500); // 500ms delay between each diya
+            });
+        }
+
+        // Create fireworks
+        function createFireworks(count) {
+            const fireworksContainer = document.getElementById('fireworks');
+            const colors = ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4d96ff', '#c56cf0'];
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.classList.add('firework');
+                    
+                    const startX = Math.random() * 100;
+                    const startY = Math.random() * 100;
+                    const endX = (Math.random() - 0.5) * 200;
+                    const endY = (Math.random() - 0.5) * 200;
+                    
+                    firework.style.left = `${startX}%`;
+                    firework.style.top = `${startY}%`;
+                    firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    firework.style.setProperty('--startX', '0px');
+                    firework.style.setProperty('--startY', '0px');
+                    firework.style.setProperty('--endX', `${endX}px`);
+                    firework.style.setProperty('--endY', `${endY}px`);
+                    
+                    fireworksContainer.appendChild(firework);
+                    
+                    // Remove firework after animation completes
+                    setTimeout(() => {
+                        if (firework.parentNode) {
+                            firework.parentNode.removeChild(firework);
+                        }
+                    }, 2000);
+                }, i * 100);
+            }
+        }
+
+        // Music control
+        function setupMusic() {
+            const music = document.getElementById('diwaliMusic');
+            const musicControl = document.getElementById('musicControl');
+            let isPlaying = false;
+            
+            // Try to play music automatically (with user interaction)
+            document.addEventListener('click', function initAudio() {
+                if (!isPlaying) {
+                    music.volume = 0.3;
+                    music.play().then(() => {
+                        isPlaying = true;
+                        musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                    }).catch(e => {
+                        console.log("Audio play failed:", e);
+                    });
+                    document.removeEventListener('click', initAudio);
+                }
+            });
+            
+            // Toggle music on/off
+            musicControl.addEventListener('click', function() {
+                if (isPlaying) {
+                    music.pause();
+                    musicControl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                } else {
+                    music.play();
+                    musicControl.innerHTML = '<i class="fas fa-volume-up"></i>';
+                }
+                isPlaying = !isPlaying;
+            });
+        }
+
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createParticles();
+            createDiyas();
+            setupMusic();
+            
+            // Add event listener to the light button
+            document.getElementById('lightBtn').addEventListener('click', lightDiyas);
+            
+            // Create some random fireworks occasionally
+            setInterval(() => {
+                createFireworks(3);
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
